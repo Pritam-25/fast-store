@@ -2,8 +2,8 @@ from fastapi import FastAPI
 from contextlib import asynccontextmanager
 from fastapi.exceptions import RequestValidationError
 import grpc
-import app.api as product_pb2
-import app.api as product_pb2_grpc
+import app.grpc.product_pb2 as product_pb2
+import app.grpc.product_pb2_grpc as product_pb2_grpc
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import env
 from shared.exception_handler import app_exception_handler, validation_exception_handler
@@ -11,12 +11,14 @@ from shared.exception import AppException
 from shared.base_response import BaseResponse
 from app.api.v1.routes import api_router
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Startup
     yield
     # Shutdown (optional)
     # cleanup here
+
 
 app = FastAPI(lifespan=lifespan)
 
@@ -42,4 +44,3 @@ async def root():
 @app.get("/health")
 def health_check():
     return {"status": "healthy"}
-
