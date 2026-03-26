@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package protos.product;
+
+// The product service definition.
+service ProductService {
+  // Retrieves a product by its ID
+  rpc GetProduct (GetProductRequest) returns (GetProductResponse) {}
+}
+
+// The request message containing the product ID.
+message GetProductRequest {
+  string id = 1;
+}
+
+// The response message containing the product information.
+message GetProductResponse {
+  string id = 1;
+  string name = 2;
+  double price = 3;
+}
