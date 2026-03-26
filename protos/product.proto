@@ -3,7 +3,7 @@ syntax = "proto3";
 package protos.product;
 
 // The product service definition.
-service ProductService {
+service Product {
   // Retrieves a product by its ID
   rpc GetProduct (GetProductRequest) returns (GetProductResponse) {}
 }

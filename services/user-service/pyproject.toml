@@ -5,7 +5,19 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "bcrypt>=4.0.1,<4.1",
     "fastapi[standard]>=0.135.2",
     "grpcio>=1.78.0",
     "grpcio-tools>=1.78.0",
+    "passlib>=1.7.4",
+    "psycopg>=3.3.3",
+    "sqlmodel>=0.0.37",
+    "pyjwt>=2.12.1",
+    "pydantic-settings>=2.13.1",
+    "python-dotenv>=1.2.2"
+]
+
+[dependency-groups]
+dev = [
+    "alembic>=1.18.4",
 ]

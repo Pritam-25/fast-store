@@ -3,7 +3,7 @@ syntax = "proto3";
 package protos.user;
 
 // The user service definition.
-service UserService {
+service User {
     // Retrieves a user by its ID
     rpc GetUser(UserRequest) returns (UserResponse);
 }

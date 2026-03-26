@@ -48,14 +48,14 @@ If you run commands from inside `services/user-service`, use `app/main.py` inste
 uv run python -m grpc_tools.protoc -I protos --python_out=services/product-service/app/api --grpc_python_out=services/product-service/app/api protos/product.proto
 
 # Generate user service gRPC and message classes
-uv run python -m grpc_tools.protoc -I protos --python_out=services/user-service/app/api --grpc_python_out=services/user-service/app/api protos/user.proto
+uv run python -m grpc_tools.protoc -I protos --python_out=services/user-service/app/api --grpc_python_out=services/user-service/app/api protos/product.proto
 ```
 
 ## protoc flags quick reference
 
-| Flag                    | Meaning                                                                              |
-| ----------------------- | ------------------------------------------------------------------------------------ |
-| `-I protos`             | Include/import path for `.proto` files (where `protoc` looks for imports).          |
-| `--python_out=...`      | Generates Python message classes from the proto definition.                          |
-| `--grpc_python_out=...` | Generates gRPC client/server stubs.                                                  |
-| `protos/product.proto`  | Input proto file to compile (replace with the proto you want to generate from).      |
+| Flag                    | Meaning                                                                         |
+| ----------------------- | ------------------------------------------------------------------------------- |
+| `-I protos`             | Include/import path for `.proto` files (where `protoc` looks for imports).      |
+| `--python_out=...`      | Generates Python message classes from the proto definition.                     |
+| `--grpc_python_out=...` | Generates gRPC client/server stubs.                                             |
+| `protos/product.proto`  | Input proto file to compile (replace with the proto you want to generate from). |

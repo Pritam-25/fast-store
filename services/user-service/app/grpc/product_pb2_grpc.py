@@ -3,7 +3,7 @@
 import grpc
 import warnings
 
-import user_pb2 as user__pb2
+import product_pb2 as product__pb2
 
 GRPC_GENERATED_VERSION = '1.78.0'
 GRPC_VERSION = grpc.__version__
@@ -18,15 +18,15 @@ except ImportError:
 if _version_not_supported:
     raise RuntimeError(
         f'The grpc package installed is at version {GRPC_VERSION},'
-        + ' but the generated code in user_pb2_grpc.py depends on'
+        + ' but the generated code in product_pb2_grpc.py depends on'
         + f' grpcio>={GRPC_GENERATED_VERSION}.'
         + f' Please upgrade your grpc module to grpcio>={GRPC_GENERATED_VERSION}'
         + f' or downgrade your generated code using grpcio-tools<={GRPC_VERSION}.'
     )
 
 
-class UserServiceStub(object):
-    """The user service definition.
+class ProductStub(object):
+    """The product service definition.
     """
 
     def __init__(self, channel):
@@ -35,46 +35,46 @@ class UserServiceStub(object):
         Args:
             channel: A grpc.Channel.
         """
-        self.GetUser = channel.unary_unary(
-                '/protos.user.UserService/GetUser',
-                request_serializer=user__pb2.UserRequest.SerializeToString,
-                response_deserializer=user__pb2.UserResponse.FromString,
+        self.GetProduct = channel.unary_unary(
+                '/protos.product.Product/GetProduct',
+                request_serializer=product__pb2.GetProductRequest.SerializeToString,
+                response_deserializer=product__pb2.GetProductResponse.FromString,
                 _registered_method=True)
 
 
-class UserServiceServicer(object):
-    """The user service definition.
+class ProductServicer(object):
+    """The product service definition.
     """
 
-    def GetUser(self, request, context):
-        """Retrieves a user by its ID
+    def GetProduct(self, request, context):
+        """Retrieves a product by its ID
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
 
-def add_UserServiceServicer_to_server(servicer, server):
+def add_ProductServicer_to_server(servicer, server):
     rpc_method_handlers = {
-            'GetUser': grpc.unary_unary_rpc_method_handler(
-                    servicer.GetUser,
-                    request_deserializer=user__pb2.UserRequest.FromString,
-                    response_serializer=user__pb2.UserResponse.SerializeToString,
+            'GetProduct': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetProduct,
+                    request_deserializer=product__pb2.GetProductRequest.FromString,
+                    response_serializer=product__pb2.GetProductResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
-            'protos.user.UserService', rpc_method_handlers)
+            'protos.product.Product', rpc_method_handlers)
     server.add_generic_rpc_handlers((generic_handler,))
-    server.add_registered_method_handlers('protos.user.UserService', rpc_method_handlers)
+    server.add_registered_method_handlers('protos.product.Product', rpc_method_handlers)
 
 
  # This class is part of an EXPERIMENTAL API.
-class UserService(object):
-    """The user service definition.
+class Product(object):
+    """The product service definition.
     """
 
     @staticmethod
-    def GetUser(request,
+    def GetProduct(request,
             target,
             options=(),
             channel_credentials=None,
@@ -87,9 +87,9 @@ class UserService(object):
         return grpc.experimental.unary_unary(
             request,
             target,
-            '/protos.user.UserService/GetUser',
-            user__pb2.UserRequest.SerializeToString,
-            user__pb2.UserResponse.FromString,
+            '/protos.product.Product/GetProduct',
+            product__pb2.GetProductRequest.SerializeToString,
+            product__pb2.GetProductResponse.FromString,
             options,
             channel_credentials,
             insecure,
