@@ -35,6 +35,6 @@ class AuthService:
                 status_code=status.HTTP_401_UNAUTHORIZED,
             )
 
-        token = create_access_token(data={"sub": str(user.id)})
+        token = create_access_token(data={"user_id": str(user.id)})
 
         return token

@@ -17,12 +17,25 @@ async def list_users_placeholder():
     )
 
 
+@router.get("/me")
+async def get_current_user(token: dict = Depends(verify_token)):
+    user_id = token.get("user_id")
+    return BaseResponse(
+        success=True,
+        message="Current user fetched successfully",
+        data={"user_id": user_id},
+    )
+
+
 @router.get("/{user_id}/purchases/{product_id}")
 async def get_user_purchase(
     user_id: str, product_id: str, token: dict = Depends(verify_token)
 ):
 
-    if token.get("user_id") != user_id:
+    print(f"token user_id: {token.get('user_id')}, requested user_id: {user_id}")
+    token_user_id = token.get("user_id")
+
+    if token_user_id != user_id:
         raise AppException(
             message="Unauthorized",
             status_code=status.HTTP_401_UNAUTHORIZED,

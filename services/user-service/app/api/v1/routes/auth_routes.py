@@ -1,6 +1,7 @@
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Response, status
 from sqlmodel.ext.asyncio.session import AsyncSession
 from app.core.database import get_session
+from app.core.config import env
 from app.services.auth_service import AuthService
 from app.schemas import TokenResponse, UserLogin, UserResponse, UserCreate
 from shared.base_response import BaseResponse
@@ -28,9 +29,22 @@ async def register_user(data: UserCreate, session: AsyncSession = Depends(get_se
     response_model=BaseResponse[TokenResponse],
     status_code=status.HTTP_200_OK,
 )
-async def login_user(data: UserLogin, session: AsyncSession = Depends(get_session)):
+async def login_user(
+    data: UserLogin,
+    response: Response,
+    session: AsyncSession = Depends(get_session),
+):
     auth_service = AuthService(session)
     token = await auth_service.login_user(data.email, data.password)
+    response.set_cookie(
+        key="access_token",
+        value=token,
+        httponly=True,
+        secure=env.AUTH_COOKIE_SECURE,
+        samesite="lax",
+        path="/",
+        max_age=7 * 24 * 60 * 60,
+    )
     return BaseResponse(
         success=True,
         message="Login successful",

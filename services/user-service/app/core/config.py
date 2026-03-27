@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     DATABASE_URL: str
     CORS_ORIGINS: Annotated[list[str], NoDecode]
     PRODUCT_GRPC_TARGET: str
+    AUTH_COOKIE_SECURE: bool
 
     model_config = SettingsConfigDict(
         env_file=USER_SERVICE_ENV_FILE,
