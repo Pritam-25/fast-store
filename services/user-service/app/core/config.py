@@ -9,6 +9,7 @@ from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 class Settings(BaseSettings):
     DATABASE_URL: str
     CORS_ORIGINS: Annotated[list[str], NoDecode]
+    PRODUCT_GRPC_TARGET: str
 
     model_config = SettingsConfigDict(env_file=".env")
 

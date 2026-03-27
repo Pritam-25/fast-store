@@ -1,14 +1,10 @@
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
 from fastapi.exceptions import RequestValidationError
-import grpc
-import app.grpc.product_pb2 as product_pb2
-import app.grpc.product_pb2_grpc as product_pb2_grpc
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import env
 from shared.exception_handler import app_exception_handler, validation_exception_handler
 from shared.exception import AppException
-from shared.base_response import BaseResponse
 from app.api.v1.routes import api_router
 
 
@@ -42,5 +38,5 @@ async def root():
 
 
 @app.get("/health")
-def health_check():
-    return {"status": "healthy"}
+async def health_check():
+    return {"status": "user-service is healthy"}

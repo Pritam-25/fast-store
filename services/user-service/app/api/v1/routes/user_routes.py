@@ -18,7 +18,7 @@ async def list_users_placeholder():
 
 @router.get("/{user_id}/purchases/{product_id}")
 async def get_user_purchase(user_id: str, product_id: str):
-    data = get_user_purchase_service(user_id, product_id)
+    data = await get_user_purchase_service(user_id, product_id)
 
     return BaseResponse(
         success=True,

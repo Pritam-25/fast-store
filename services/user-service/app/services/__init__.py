@@ -1,3 +1,4 @@
-from app.services import auth_service, user_service
+from app.services.auth_service import AuthService
+from app.services.user_service import get_user_purchase_service
 
-__all__ = ["auth_service", "user_service"]
+__all__ = ["AuthService", "get_user_purchase_service"]

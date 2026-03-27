@@ -1,7 +1,7 @@
 import grpc
 from concurrent import futures
-from app.api import product_pb2
-from app.api import product_pb2_grpc
+from app.grpc.stubs import product_pb2
+from app.grpc.stubs import product_pb2_grpc
 
 
 class ProductService(product_pb2_grpc.ProductServicer):
