@@ -10,11 +10,11 @@ dependencies = [
     "grpcio>=1.78.0",
     "grpcio-tools>=1.78.0",
     "passlib>=1.7.4",
-    "psycopg>=3.3.3",
+    "psycopg[binary]>=3.3.3",
     "sqlmodel>=0.0.37",
     "pyjwt>=2.12.1",
     "pydantic-settings>=2.13.1",
-    "python-dotenv>=1.2.2"
+    "python-dotenv>=1.2.2",
 ]
 
 [dependency-groups]
