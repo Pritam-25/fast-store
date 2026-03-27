@@ -5,6 +5,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT_ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
 
+
 class Settings(BaseSettings):
     SECRET_KEY: str
 
@@ -15,4 +16,5 @@ class Settings(BaseSettings):
     )
 
 
-baseEnv = Settings()
+env = Settings()
+baseEnv = env

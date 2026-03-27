@@ -9,7 +9,7 @@ services:
       - "--entrypoints.web.address=:80"
     ports:
       - "80:80"
-      - "8080:8080"  # Traefik dashboard
+      - "8080:8080" # Traefik dashboard
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     networks:
@@ -20,9 +20,36 @@ services:
       dockerfile: services/user-service/Dockerfile
     labels:
       - "traefik.enable=true"
+        # Users router
       - "traefik.http.routers.user-service.rule=PathPrefix(`/users`)"
       - "traefik.http.routers.user-service.entrypoints=web"
+
+      # Users middleware
+      - "traefik.http.middlewares.user-strip.stripprefix.prefixes=/users"
+      - "traefik.http.middlewares.user-add.addprefix.prefix=/api/v1/users"
+
+      # Attach users middleware
+      - "traefik.http.routers.user-service.middlewares=user-strip,user-add"
+
+      # Auth router alias
+      - "traefik.http.routers.user-auth.rule=PathPrefix(`/auth`)"
+      - "traefik.http.routers.user-auth.entrypoints=web"
+      - "traefik.http.routers.user-auth.middlewares=auth-add"
+
+      # API v1 router for Swagger Try it out requests
+      - "traefik.http.routers.user-api-v1.rule=PathPrefix(`/api/v1/auth`) || PathPrefix(`/api/v1/users`)"
+      - "traefik.http.routers.user-api-v1.entrypoints=web"
+
+      # Auth middleware
+      - "traefik.http.middlewares.auth-add.addprefix.prefix=/api/v1"
+
+      # Docs Router
+      - "traefik.http.routers.user-docs.rule=PathPrefix(`/docs`) || PathPrefix(`/openapi.json`)"
+      - "traefik.http.routers.user-docs.entrypoints=web"
+
+      # Service port
       - "traefik.http.services.user-service.loadbalancer.server.port=8080"
+
     depends_on:
       - product-service
     networks:
@@ -35,7 +62,11 @@ services:
       - "traefik.enable=true"
       - "traefik.http.routers.product-service.rule=PathPrefix(`/products`)"
       - "traefik.http.routers.product-service.entrypoints=web"
+      - "traefik.http.middlewares.product-strip.stripprefix.prefixes=/products"
+      - "traefik.http.middlewares.product-add.addprefix.prefix=/api/v1/products"
+      - "traefik.http.routers.product-service.middlewares=product-strip,product-add"
       - "traefik.http.services.product-service.loadbalancer.server.port=8080"
+
     networks:
       - fast-store-network
 

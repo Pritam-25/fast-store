@@ -1,7 +1,8 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends, status
 from app.services import get_user_purchase_service
-
+from shared.jwt_utils import verify_token
 from shared.base_response import BaseResponse
+from shared.exception import AppException
 
 
 router = APIRouter(prefix="/users", tags=["users"])
@@ -17,7 +18,16 @@ async def list_users_placeholder():
 
 
 @router.get("/{user_id}/purchases/{product_id}")
-async def get_user_purchase(user_id: str, product_id: str):
+async def get_user_purchase(
+    user_id: str, product_id: str, token: dict = Depends(verify_token)
+):
+
+    if token.get("user_id") != user_id:
+        raise AppException(
+            message="Unauthorized",
+            status_code=status.HTTP_401_UNAUTHORIZED,
+        )
+
     data = await get_user_purchase_service(user_id, product_id)
 
     return BaseResponse(

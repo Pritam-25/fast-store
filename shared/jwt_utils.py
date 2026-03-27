@@ -1,7 +1,7 @@
 import jwt
 from fastapi import HTTPException, Security
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-from config import env
+from shared.config import env
 
 # In production, load this from os.getenv("SECRET_KEY")
 SECRET_KEY = env.SECRET_KEY
